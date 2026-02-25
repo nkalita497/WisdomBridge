@@ -41,11 +41,12 @@
     }
 
     .card{
-      background:var(--card);
+      background:radial-gradient(circle at top left, #f9fbff 0%, #ffffff 35%, #f3f4f6 100%);
       border:1px solid var(--line);
-      border-radius:12px;
+      border-radius:18px;
       box-shadow:var(--shadow);
       overflow:hidden;
+      position:relative;
     }
 
     .topbar{
@@ -126,6 +127,12 @@ span.logo{
       flex-shrink:0;
     }
 
+    .tab[data-kind="agent"]{
+      position:relative;
+      border-color:rgba(34,197,94,.35);
+      box-shadow:0 0 0 1px rgba(34,197,94,.10);
+    }
+
     .tab[data-kind="dokumenty"] svg{ fill: var(--docIcon); }
     .tab[data-kind="agent"] svg{ fill: var(--agentIcon); }
     .tab[data-kind="wideo"] svg{ fill: var(--videoIcon); }
@@ -135,6 +142,10 @@ span.logo{
       border-color:rgba(0,0,0,.08);
       color:#fff;
       box-shadow: 0 6px 16px rgba(47,111,237,.25);
+    }
+
+    .tab[data-kind="agent"][aria-selected="true"]{
+      box-shadow:0 8px 22px rgba(34,197,94,.35);
     }
 
     .tab[aria-selected="true"] svg{ fill: #fff; }
@@ -316,15 +327,57 @@ span.logo{
     .leftItem.active{ border-color:rgba(47,111,237,.35); box-shadow:0 0 0 4px rgba(47,111,237,.10); }
 
     .docMini{ display:flex; gap:10px; padding:10px; border:1px solid var(--line); border-radius:10px; background:#fff; margin-bottom:8px; transition: all 0.2s ease; cursor:pointer; }
-    .docMini:hover{ background:#f8fafc; }
+    .docMini:hover{ background:#f8fafc; transform:translateY(-1px); box-shadow:0 4px 10px rgba(15,23,42,.10); }
+    .docMini.active{ border-color:rgba(37,99,235,.55); box-shadow:0 0 0 3px rgba(59,130,246,.25); background:#eff6ff; }
     .miniIcon{ width:32px; height:32px; border-radius:8px; background:rgba(47,111,237,.12); display:grid; place-items:center; font-size:16px; }
     .miniName{ font-weight:750; font-size:13px; }
     .miniMeta{ font-size:12px; color:var(--muted); margin-top:2px; }
 
     .agentChat{ display:flex; flex-direction:column; min-height:520px; }
-    .chatHeader{ padding:14px 14px 10px; border-bottom:1px solid var(--line); background:#fbfcff; }
+    .chatHeader{ padding:14px 14px 12px; border-bottom:1px solid var(--line); background:linear-gradient(135deg,#f5f8ff 0%,#fdfdfd 50%,#ecfdf5 100%); }
     .chatTitle{ font-weight:900; font-size:15px; }
     .chatSub{ color:var(--muted); font-size:12px; margin-top:4px; }
+
+    .chatQuickActions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      margin-top:10px;
+    }
+
+    .chip{
+      border:1px solid rgba(148,163,184,.7);
+      background:#ffffffdd;
+      border-radius:999px;
+      padding:6px 10px;
+      font-size:11px;
+      font-weight:700;
+      cursor:pointer;
+      color:#0f172a;
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      transition:all .18s ease;
+    }
+
+    .chip span{
+      display:inline-flex;
+      width:14px;
+      height:14px;
+      border-radius:999px;
+      align-items:center;
+      justify-content:center;
+      font-size:10px;
+      background:#e0edff;
+      color:#2563eb;
+    }
+
+    .chip:hover{
+      background:#eff6ff;
+      border-color:#93c5fd;
+      transform:translateY(-1px);
+      box-shadow:0 3px 8px rgba(148,163,184,.3);
+    }
 
     .chatStream{ padding:14px; display:flex; flex-direction:column; gap:10px; overflow:auto; flex:1; }
     .bubble{ max-width: 80%; padding:10px 12px; border-radius:12px; border:1px solid var(--line); font-size:13px; line-height:1.35; }
@@ -491,7 +544,7 @@ span.logo{
 
               <div class="leftGroup">
                 <div class="leftTitle">ŹRÓDŁA (3)</div>
-                <div class="docMini">
+                <div class="docMini" data-doc-name="Harmonogram odstawienia bloku BC100">
                   <div class="miniIcon">
                     <svg viewBox="0 0 24 24" width="16" height="16" fill="#2f6fed"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm4 18H6V4h7v5h5v11z"/></svg>
                   </div>
@@ -500,7 +553,7 @@ span.logo{
                     <div class="miniMeta">Dokument · 2 strony</div>
                   </div>
                 </div>
-                <div class="docMini">
+                <div class="docMini" data-doc-name="Spaliny K7">
                   <div class="miniIcon">
                     <svg viewBox="0 0 24 24" width="16" height="16" fill="#2f6fed"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm4 18H6V4h7v5h5v11z"/></svg>
                   </div>
@@ -509,7 +562,7 @@ span.logo{
                     <div class="miniMeta">Procedura · 8 stron</div>
                   </div>
                 </div>
-                <div class="docMini">
+                <div class="docMini" data-doc-name="Instrukcja bloku BFP180">
                   <div class="miniIcon">
                     <svg viewBox="0 0 24 24" width="16" height="16" fill="#2f6fed"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm4 18H6V4h7v5h5v11z"/></svg>
                   </div>
@@ -530,6 +583,20 @@ span.logo{
               <div class="chatHeader">
                 <div class="chatTitle">Hej! W czym mogę Ci dzisiaj pomóc?</div>
                 <div class="chatSub">Twój agent AI pomoże Ci znaleźć i zrozumieć informacje w dokumentach.</div>
+                <div class="chatQuickActions">
+                  <button class="chip" data-prompt="Stwórz krótkie podsumowanie najważniejszych punktów z wybranego dokumentu.">
+                    <span>➜</span> Podsumowanie dokumentu
+                  </button>
+                  <button class="chip" data-prompt="Przygotuj listę pytań kontrolnych (quiz) z najważniejszych zasad bezpieczeństwa.">
+                    <span>?</span> Quiz z bezpieczeństwa
+                  </button>
+                  <button class="chip" data-prompt="Wypisz krok po kroku procedurę działania w sytuacji awaryjnej.">
+                    <span>⚡</span> Procedura krok po kroku
+                  </button>
+                  <button class="chip" data-prompt="Wyjaśnij prostym językiem ten fragment dokumentu: ">
+                    <span>💬</span> Wyjaśnij prostym językiem
+                  </button>
+                </div>
               </div>
 
               <div class="chatStream" id="chatStream">
@@ -566,7 +633,7 @@ span.logo{
                       <div class="studioMeta">Gotowy prompt</div>
                     </div>
                   </div>
-                  <button class="iconBtn" title="Użyj">
+                  <button class="iconBtn" title="Użyj" data-prompt="Stwórz podsumowanie audio z najważniejszymi wnioskami z dokumentu.">
                     <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
                   </button>
                 </div>
@@ -579,7 +646,7 @@ span.logo{
                       <div class="studioMeta">Analiza danych</div>
                     </div>
                   </div>
-                  <button class="iconBtn" title="Użyj">
+                  <button class="iconBtn" title="Użyj" data-prompt="Na podstawie danych z dokumentu wygeneruj raport z rekomendacjami.">
                     <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
                   </button>
                 </div>
@@ -592,7 +659,7 @@ span.logo{
                       <div class="studioMeta">Nauka i testy</div>
                     </div>
                   </div>
-                  <button class="iconBtn" title="Użyj">
+                  <button class="iconBtn" title="Użyj" data-prompt="Przygotuj fiszki do nauki z najważniejszymi definicjami i zasadami.">
                     <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
                   </button>
                 </div>
@@ -605,7 +672,7 @@ span.logo{
                       <div class="studioMeta">Wizualizacja</div>
                     </div>
                   </div>
-                  <button class="iconBtn" title="Użyj">
+                  <button class="iconBtn" title="Użyj" data-prompt="Zbuduj tekstową mapę myśli z głównymi obszarami tematu i powiązaniami.">
                     <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
                   </button>
                 </div>
@@ -743,6 +810,57 @@ span.logo{
       if(kind === 'wideo') renderTable('wideo');
     }
 
+    function generateBotReply(text){
+      const lower = text.toLowerCase();
+
+      if(lower.includes('podsum') || lower.includes('summary')){
+        return 'Oto przykładowe podsumowanie:\n\n' +
+          '• Cel dokumentu: szybkie przekazanie kluczowych zasad pracy.\n' +
+          '• Najważniejsze punkty: bezpieczeństwo, kolejność czynności, osoby odpowiedzialne.\n' +
+          '• Na końcu dokumentu warto zaznaczyć, gdzie zgłaszać wątpliwości.';
+      }
+
+      if(lower.includes('quiz') || lower.includes('pytan')){
+        return 'Przykładowe pytania kontrolne:\n' +
+          '1. Jakie są pierwsze trzy kroki po zauważeniu nieprawidłowości?\n' +
+          '2. Kto jest osobą odpowiedzialną za podjęcie decyzji o odstawieniu instalacji?\n' +
+          '3. Jakie środki ochrony indywidualnej są wymagane?\n' +
+          '4. Jak zgłaszać odstępstwa od procedury?';
+      }
+
+      if(lower.includes('procedur') || lower.includes('krok po kroku') || lower.includes('step')){
+        return 'Propozycja procedury krok po kroku:\n' +
+          '1. Zidentyfikuj instalację / obszar, którego dotyczy zdarzenie.\n' +
+          '2. Zabezpiecz miejsce (odcięcie mediów, oznakowanie, powiadomienie).\n' +
+          '3. Wykonaj czynności z listy kontrolnej zgodnie z dokumentem.\n' +
+          '4. Zapisz w notatce co zostało wykonane i przez kogo.\n' +
+          '5. Zgłoś wynik do przełożonego / dyspozytora.';
+      }
+
+      if(lower.includes('wyjaś') || lower.includes('wyjas') || lower.includes('prostim językiem') || lower.includes('prosty jezyk')){
+        return 'Spróbuj wkleić fragment dokumentu, a ja przełożę go na prostszy język: najpierw wytłumaczę ogólny sens, a potem podam przykłady z codziennej pracy.';
+      }
+
+      if(lower.includes('spaliny') || lower.includes('k7')){
+        return 'Wygląda na to, że pytasz o temat „Spaliny K7”.\n' +
+          '• Skup się na częściach dokumentu dotyczących: monitoringu parametrów, alarmów oraz reakcji na przekroczenia.\n' +
+          '• Mogę pomóc ułożyć z tego checklistę do codziennego przejścia po instalacji.';
+      }
+
+      if(lower.includes('bc100') || lower.includes('harmonogram')){
+        return 'Dla harmonogramu odstawienia bloku BC100 sugeruję:\n' +
+          '• Podzielenie go na etapy: przygotowanie, odstawienie, powrót do pracy.\n' +
+          '• Dla każdego etapu wypisz: odpowiedzialnych, czas trwania, punkty kontrolne.';
+      }
+
+      return 'Zrozumiałem Twoje pytanie: „' + text + '”.\n' +
+        'Na podstawie treści dokumentów mogę pomóc Ci:\n' +
+        '• Streścić najważniejsze punkty,\n' +
+        '• Ułożyć checklistę lub procedurę,\n' +
+        '• Przygotować pytania kontrolne do szkolenia.\n' +
+        'Doprecyzuj proszę, czy chodzi Ci bardziej o podsumowanie, checklistę czy quiz.';
+    }
+
     function sendMessage(){
       const text = (chatInput.value || '').trim();
       if(!text) return;
@@ -764,11 +882,62 @@ span.logo{
         sys.remove();
         const bot = document.createElement('div');
         bot.className = 'bubble bot';
-        bot.textContent = 'Jasne, doprecyzuj proszę instalację (nazwa/obszar) oraz czy chodzi o procedury ewakuacji, PPOŻ czy zabezpieczenia procesu.';
+        bot.textContent = generateBotReply(text);
         chatStream.appendChild(bot);
         chatStream.scrollTop = chatStream.scrollHeight;
       }, 450);
     }
+
+    // szybkie akcje w nagłówku agenta
+    document.querySelectorAll('.chatQuickActions .chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const prompt = btn.getAttribute('data-prompt') || '';
+        if(typeof setTab === 'function') setTab('agent');
+        chatInput.value = prompt;
+        chatInput.focus();
+      });
+    });
+
+    // przyciski w Studio jako gotowe prompty
+    document.querySelectorAll('.iconBtn[data-prompt]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const prompt = btn.getAttribute('data-prompt') || '';
+        if(typeof setTab === 'function') setTab('agent');
+        chatInput.value = prompt;
+        chatInput.focus();
+      });
+    });
+
+    // kliknięcie źródła po lewej – wybiera dokument i tworzy kontekst w czacie
+    document.querySelectorAll('.docMini[data-doc-name]').forEach(item => {
+      item.addEventListener('click', () => {
+        const name = item.getAttribute('data-doc-name') || 'dokument';
+
+        // stan aktywny
+        document.querySelectorAll('.docMini').forEach(i => i.classList.remove('active'));
+        item.classList.add('active');
+
+        // przełącz na zakładkę agenta
+        if(typeof setTab === 'function') setTab('agent');
+
+        // wiadomość użytkownika
+        const user = document.createElement('div');
+        user.className = 'bubble user';
+        user.textContent = 'Pracuję teraz na dokumencie: ' + name + '. Pomóż mi go streścić i wyciągnąć najważniejsze punkty.';
+        chatStream.appendChild(user);
+
+        // wiadomość bota – dostosowana do dokumentu
+        const bot = document.createElement('div');
+        bot.className = 'bubble bot';
+        bot.textContent =
+          'OK, zaznaczyłam jako aktywne źródło: „' + name + '”.\n' +
+          '1) Wypisz proszę fragment, od którego mam zacząć.\n' +
+          '2) Mogę przygotować: krótkie podsumowanie, checklistę kroków albo pytania kontrolne – napisz, co wolisz.';
+        chatStream.appendChild(bot);
+
+        chatStream.scrollTop = chatStream.scrollHeight;
+      });
+    });
 
     tabs.forEach(t => t.addEventListener('click', () => setTab(t.dataset.kind)));
     qEl.addEventListener('input', () => {
